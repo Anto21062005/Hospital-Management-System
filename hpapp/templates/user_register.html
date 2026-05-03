@@ -1,0 +1,130 @@
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+    .h8:hover{
+  text-decoration-line: underline ;
+          transition: 0.5s all;
+      transform: scale(1.1);
+}
+.h9:hover{
+  text-decoration-line: underline ;
+          transition: 0.5s all;
+      transform: scale(1.1);
+}
+.form-container{
+    width:400px;
+    margin:60px auto;
+    padding:30px;
+    background:#f8f9fa;
+    border-radius:10px;
+    box-shadow:0px 0px 10px rgba(0,0,0,0.2);
+}
+
+.form-container h1{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.form-group{
+    margin-bottom:15px;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:5px;
+}
+
+.form-group input{
+    width:100%;
+    padding:8px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+.btn{
+    width:100%;
+    padding:10px;
+    background:gray;
+    border:none;
+    color:white;
+    /* border-radius:5px; */
+    cursor:pointer;
+} 
+
+.btn:hover{
+    /* background:#0056b3; */
+     transition: 0.5s all;
+        transform: scale(1.1);
+        box-shadow: 10px 10px black;
+}
+
+.login-link{
+    text-align:center;
+    margin-top:10px;
+}
+.form-group:hover{
+        transition: 0.5s all;
+        transform: scale(1.1);
+    
+}
+.d10{
+    background-color:rgb(201, 229, 230);
+}
+</style>
+<div class="d10">
+<h2 style="text-align: center;color: red;" class="h8">Welcome to Our Hospital</h2>
+<h1 style="text-align: center;color: blue;" class="h9">ANTOLIN MULTI-SPECIALIST HOSPITAL</h1>
+<div class="form-container">
+
+<h1>User Registration</h1>
+
+<form method="POST">
+{% csrf_token %}
+
+<div class="form-group" >
+<label>Name</label>
+<input type="text" name="name" placeholder="Enter your name">
+</div>
+
+<div class="form-group" >
+<label>Father Name</label>
+<input type="text" name="father_name" placeholder="Enter father name">
+</div>
+
+<div class="form-group">
+<label>Email</label>
+<input type="email" name="email" placeholder="Enter email">
+</div>
+
+<div class="form-group">
+<label>Phone</label>
+<input type="tel" name="phone" placeholder="Enter phone number">
+</div>
+
+<div class="form-group">
+<label>Username</label>
+<input type="text" name="username" placeholder="Enter username">
+</div>
+
+<div class="form-group">
+<label>Password</label>
+<input type="password" name="password" placeholder="Enter password">
+</div>
+
+<button type="submit" class="btn">Register</button>
+
+</form>
+
+<div class="login-link">
+<a href="{% url 'user_log' %}">Already User? Login</a>
+</div>
+</div>
+
+{% if messages %}
+{% for message in messages %}
+<p style="text-align:center;color:red;">{{ message }}</p>
+{% endfor %}
+{% endif %}
+
+</div>
+

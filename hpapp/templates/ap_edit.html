@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form method="POST">
+  {% csrf_token %}
+
+  Patient Name: <input type="text" name="name" value="{{ data.Patient_name }}"><br><br>
+  Doctor Name: <input type="text" name="dr_name" value="{{ data.dr_name }}"><br><br>
+  Status: <input type="text" name="status" value="{{ data.status }}"><br><br>
+
+  <button type="submit">Update</button>
+</form>
+</body>
+</html>

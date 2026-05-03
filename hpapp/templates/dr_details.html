@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Doctor Details</h1>
+    <form action="{% url 'dr_details' %}" method="POST">
+        {% csrf_token %}
+        <label for="did">dname</label>
+        <input type="text" name="dname" id="did" required><br>
+        <label for="did1">dspecialization</label>
+        <input type="text" name="dspecialization" id="did1" required><br>
+        <label for="did2">dphone</label>
+        <input type="tel" name="dphone" id="did2" required><br>
+        <label for="did3">demail</label>
+        <input type="email" name="demail" id="did3" required><br>
+        <label for="did4">dexperience</label>
+        <input type="text" name="dexperience" id="did4" required><br>
+        <label for="did5">dconsultation_fee</label>
+        <input type="text" name="dconsultation_fee" id="did5" required><br>
+        <label for="did6">davailable_time</label>
+        <input type="text" name="davailable_time" id="did6" required><br>
+        <button type="submit">Submit</button>
+
+        
+    </form>
+</body>
+</html>
